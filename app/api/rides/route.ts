@@ -14,8 +14,9 @@ export async function GET() {
         ride_date AS date,
         available_seats AS "availableSeats",
         price
-       FROM rides
-       ORDER BY created_at DESC`
+      FROM rides
+      WHERE status = 'active'
+      ORDER BY created_at DESC`
     );
 
     return NextResponse.json({

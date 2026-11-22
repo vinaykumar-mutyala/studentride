@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
+import AuthNav from "./auth-nav";
 
 type Ride = {
   id: string | number;
@@ -118,6 +119,7 @@ export default function Home() {
       setRides(data.rides);
     } catch (error) {
       console.error("Failed to load rides:", error);
+
       setRidesError(
         "We couldn't load rides. Please refresh and try again."
       );
@@ -290,12 +292,16 @@ export default function Home() {
             </a>
           </div>
 
-          <a
-            href="#find-rides"
-            className="hidden rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-200 transition hover:-translate-y-0.5 hover:bg-indigo-700 sm:inline-flex"
-          >
-            Get started
-          </a>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#find-rides"
+              className="hidden rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-bold text-white shadow-md shadow-indigo-200 transition hover:-translate-y-0.5 hover:bg-indigo-700 sm:inline-flex"
+            >
+              Get started
+            </a>
+
+            <AuthNav />
+          </div>
         </nav>
       </header>
 

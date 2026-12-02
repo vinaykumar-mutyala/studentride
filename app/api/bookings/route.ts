@@ -3,6 +3,49 @@ import { NextRequest, NextResponse } from "next/server";
 import { pool } from "@/lib/db";
 import { getCurrentUser } from "@/lib/auth";
 
+export async function GET() {
+  const user = await getCurrentUser();
+
+  if (!user) {
+    return NextResponse.json(
+      { error: "Please log in to view your bookings." },
+      { status: 401 }
+    );
+  }
+
+  try {
+    const result = await pool.query(
+      `SELECT
+         b.id,
+         b.ride_id AS "rideId",
+         b.seats_booked AS "seatsBooked",
+         b.total_price AS "totalPrice",
+         b.status,
+         b.created_at AS "createdAt",
+         b.cancelled_at AS "cancelledAt",
+         r.driver_name AS "driverName",
+         r.pickup,
+         r.destination,
+         r.ride_date AS "rideDate",
+         r.status AS "rideStatus"
+       FROM bookings b
+       JOIN rides r ON r.id = b.ride_id
+       WHERE b.passenger_id = $1
+       ORDER BY b.created_at DESC`,
+      [user.id]
+    );
+
+    return NextResponse.json({ success: true, bookings: result.rows });
+  } catch (error) {
+    console.error("List bookings error:", error);
+
+    return NextResponse.json(
+      { error: "Unable to retrieve your bookings." },
+      { status: 500 }
+    );
+  }
+}
+
 export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
 
